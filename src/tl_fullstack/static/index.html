@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task desk | Thirsty-Lang</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header>
+    <p class="eyebrow">THIRSTY-LANG / LOCAL WORKSPACE</p>
+    <h1>Task desk</h1>
+    <p>Task records, files and updates in one place.</p>
+  </header>
+  <main id="main">
+    <p id="notice" role="status" aria-live="polite"></p>
+    <section id="login-panel" aria-labelledby="login-title">
+      <h2 id="login-title">Sign in</h2>
+      <form id="login">
+        <label>Username <input name="user" autocomplete="username" required maxlength="32"></label>
+        <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+        <button>Sign in</button>
+      </form>
+    </section>
+    <section id="desk" aria-labelledby="tasks-title" hidden>
+      <div class="bar"><h2 id="tasks-title">Tasks</h2><span id="user"></span><button id="logout" type="button">Sign out</button></div>
+      <form id="create" hidden>
+        <label>New task title <input name="title" required maxlength="96"></label>
+        <label>New task description <textarea name="description" maxlength="500"></textarea></label>
+        <button>Create task</button>
+      </form>
+      <ul id="tasks" aria-label="Task records"></ul>
+      <section id="admin" aria-labelledby="admin-title" hidden>
+        <h2 id="admin-title">Administrator overview</h2>
+        <p id="stats"></p>
+        <h3>Local notification history</h3>
+        <ul id="notifications"></ul>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tl-fullstack-app"
+version = "0.1.0"
+description = "A local governed Thirsty-Lang task manager"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["thirsty-lang==0.9.25", "bcrypt==5.1.0"]
+
+[project.optional-dependencies]
+test = ["jsonschema==4.26.0", "playwright==1.66.1"]
+
+[project.scripts]
+tl-tasks = "tl_fullstack.cli:main"
+
+[tool.setuptools.package-data]
+tl_fullstack = ["*.thirsty", "*.tarl", "static/*"]

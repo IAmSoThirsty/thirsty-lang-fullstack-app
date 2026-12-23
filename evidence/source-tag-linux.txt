@@ -1,0 +1,48 @@
+Run profile: linux-reference-source-tag
+Host: Linux x86_64 / Python 3.12.16 / SQLite 3.55.0
+Release wheel SHA-256: 6baa99ed532b70e09182b55face8d7846a7212baf2d4d28d18fa7c5355d0bad0
+Source revision: 980cd7b38e96d607b7a4a3f8846957814abf1daf
+C1 freeze SHA-256: d8fe4cc6fc1d5f28ff64a1b627b9c2d03ea21f7d89a59e58053c11aa508e0c55
+
+Product checks:
+PASS PROD.TASKS.CHROMIUM
+PASS PROD.TASKS.SCOPED-DENY
+PASS PROD.TASKS.CRUD-HAP
+PASS PROD.TASKS.ATOMIC-ROLLBACK
+PASS PROD.TASKS.BACKUP
+PASS PROD.TASKS.SESSION
+PASS PROD.TASKS.TARL-DENY
+PASS PROD.TASKS.CLI-CONFIG
+8/8 passed
+
+Actual Chromium Headless Shell 156.0.8078.79, Playwright 1.66.1.
+Debian package index signature and package hashes checked:
+3effad373d85df1bb998bb88a5768aa3b8cf715a2e0e7a4723d384240169aa80  chromium-headless-shell
+29d9a33123bcc5aba47746eb89a72d973bf7a737e3820425c7496904f7235fbd  chromium-common
+Browser used separate editor and administrator contexts, real upload/download and live visible updates.
+Labeled controls, main landmark and 375px viewport tested; no full a11y audit.
+
+Selected frozen C1 cases:
+PASS TL0925.CLI.VERSION
+PASS TL0925.GOV.STDOUT-ALLOW
+PASS TL0925.GOV.STDOUT-DENY
+PASS TL0925.TARL.DENY-VERDICT
+PASS TL0925.LANG.RESOURCE-LIMIT
+
+Reviewed source and fixture SHA-256:
+b7ed5d2c2833cabbf7e6dfa2c15169605535a58629c9247b57fb24324de086f3  fixtures/accounts.sample.json
+e5171df14e47e49d1f1ebfd6bf3e1e26fcd778698ea4b3d18aade784ccf37f75  pyproject.toml
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  src/tl_fullstack/__init__.py
+dd43d4851d8d9752525c3ff53f8c2854f1a36cf517283b1dfab5aa0d89284e9e  src/tl_fullstack/app.py
+907de8416daff1148800ea51a0dd5841fc81eaa1571746c60169428ce126ac62  src/tl_fullstack/cli.py
+75289dd1e96cadbfb746d94b3bd09c3b5bc488c3d0c458d238014bc7e1a42e70  src/tl_fullstack/policy.tarl
+3012592a63b41634979e90a39bd3308ee5c58da0c118ba8063e192b9e6874311  src/tl_fullstack/policy.thirsty
+b9de91a2f403ced23cd33e92528984e7d29fb200365fbab6050226bf60402a67  src/tl_fullstack/runtime.py
+462e4337868889da9bca0a9a8900f2c106daa5723123cc5658f4a38977a6737d  src/tl_fullstack/static/app.css
+dfe772d64182f24939737e2316000611227220560e65415fe0d2efee6653047a  src/tl_fullstack/static/app.js
+b30f5716747584ac4a405e463ea727140aaa6214d242841c8d015145647690af  src/tl_fullstack/static/index.html
+53a505527ee91f3a1c2e3733a5488f19063d4316a939b405fdda9341a822ac4c  src/tl_fullstack/store.py
+a62516180053bea25528597cfbd6838cf495199913196fcc93649d1cce4d34d2  tests/verify.py
+
+Scope: owned Linux loopback browser and SQLite fixtures. No external endpoints or accounts.
+Live federation/Postgres, hosted deployment, external messages, WebSockets and other published projects were not verified.

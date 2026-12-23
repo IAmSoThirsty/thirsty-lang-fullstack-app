@@ -1,0 +1,47 @@
+module tasks_policy: governed
+import "thirst::json" as json
+
+glass permit(action) { return {"action":action,"status":200,"reason":"approved"} }
+glass refuse(status,reason) { return {"action":"deny","status":status,"reason":reason} }
+
+glass decide(req) {
+    thirsty (req.op == "login") {
+        thirsty (not req.same_origin or not req.valid) { return refuse(400,"invalid_login") }
+        return permit("login")
+    }
+    thirsty (not req.session) { return refuse(401,"session_required") }
+    thirsty (req.op == "admin") {
+        thirsty (req.role != "admin") { return refuse(403,"admin_required") }
+        return permit("admin")
+    }
+    thirsty (req.op == "list" or req.op == "me" or req.op == "events") { return permit(req.op) }
+    thirsty (req.op == "download") {
+        thirsty (not req.visible) { return refuse(404,"not_found") }
+        return permit("download")
+    }
+    thirsty (not req.same_origin or not req.csrf) { return refuse(403,"request_proof_required") }
+    thirsty (req.op == "logout") { return permit("logout") }
+    thirsty (req.role != "editor" and req.role != "admin") { return refuse(403,"write_grant_required") }
+    thirsty (req.op != "create" and not req.visible) { return refuse(404,"not_found") }
+    thirsty (req.op != "create" and not req.revision_ok) { return refuse(409,"revision_conflict") }
+    thirsty (not req.valid) { return refuse(422,"invalid_input") }
+    thirsty (req.op == "create" or req.op == "update") {
+        thirsty (length(req.title) < 1 or length(req.title) > 96 or length(req.description) > 500) {
+            return refuse(422,"invalid_input")
+        }
+        thirsty (req.state != "pending" and req.state != "in-progress" and req.state != "done") {
+            return refuse(422,"invalid_input")
+        }
+        return permit(req.op)
+    }
+    thirsty (req.op == "upload") {
+        thirsty (req.size < 1 or req.size > 32768) { return refuse(422,"invalid_input") }
+        return permit("upload")
+    }
+    thirsty (req.op == "delete") { return permit("delete") }
+    return refuse(404,"not_found")
+}
+
+drink mut wire: String
+sip wire
+pour json.stringify(decide(json.parse(wire)))

@@ -1,0 +1,6 @@
+{
+  "editor": {"role": "editor", "password": "local-editor-fixture-only"},
+  "viewer": {"role": "viewer", "password": "local-viewer-fixture-only"},
+  "admin":  {"role": "admin", "password": "local-admin-fixture-only"},
+  "other":  {"role": "editor", "password": "local-other-fixture-only"}
+}

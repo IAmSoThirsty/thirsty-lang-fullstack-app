@@ -1,0 +1,622 @@
+[
+  {
+    "schema": "FLS-1",
+    "id": "TL-FULLSTACKAPP-0001",
+    "repository": "IAmSoThirsty/thirsty-lang-fullstack-app",
+    "owner": "Thirsty",
+    "title": "Local authentication and role authorization",
+    "contract": "Bcrypt passwords, opaque expirations, strict same-origin proof, native authority and effect-time session recheck.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "441b731f55bb9e9d43033f9cbb46df9aca088243",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.TASKS.CHROMIUM",
+        "expected": "An actual browser signs in and logs out through the local executable.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.TASKS.SCOPED-DENY",
+        "expected": "Viewer, other account, missing CSRF, invalid origin and nonadmin access cannot change records.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.TASKS.SESSION",
+        "expected": "Invalid credentials and expired sessions are refused; cookie flags are present.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.TASKS.TARL-DENY",
+        "expected": "Native guest refusal produces no task effect.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-FULLSTACKAPP-0002",
+    "repository": "IAmSoThirsty/thirsty-lang-fullstack-app",
+    "owner": "Thirsty",
+    "title": "Task CRUD and revision conflict handling",
+    "contract": "Browser and API create/read/edit/delete persistent records; stale revision cannot modify data.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "441b731f55bb9e9d43033f9cbb46df9aca088243",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.TASKS.CHROMIUM",
+        "expected": "Create and edit a task using browser controls.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.TASKS.CRUD-HAP",
+        "expected": "Stale edits fail; delete removes task and attached content atomically; receipts validate.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-FULLSTACKAPP-0003",
+    "repository": "IAmSoThirsty/thirsty-lang-fullstack-app",
+    "owner": "Thirsty",
+    "title": "Live task updates and scope",
+    "contract": "Two local browser sessions receive scoped durable updates over bounded SSE.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "441b731f55bb9e9d43033f9cbb46df9aca088243",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.TASKS.CHROMIUM",
+        "expected": "Admin browser receives new and changed task without manual reload.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-FULLSTACKAPP-0004",
+    "repository": "IAmSoThirsty/thirsty-lang-fullstack-app",
+    "owner": "Thirsty",
+    "title": "Local attachment upload/download",
+    "contract": "Browser selects bounded plain text, app stores it in SQLite, controlled download restores the same bytes.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "441b731f55bb9e9d43033f9cbb46df9aca088243",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.TASKS.CHROMIUM",
+        "expected": "Browser uploads a real file fixture and verifies downloaded bytes.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.TASKS.CRUD-HAP",
+        "expected": "Invalid file name is refused; stored bytes round trip.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-FULLSTACKAPP-0005",
+    "repository": "IAmSoThirsty/thirsty-lang-fullstack-app",
+    "owner": "Thirsty",
+    "title": "Local notification spool and administrator UI",
+    "contract": "Task effects persist notification rows in the same SQLite transaction; admin browser displays them.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "441b731f55bb9e9d43033f9cbb46df9aca088243",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.TASKS.CHROMIUM",
+        "expected": "Administrator overview is rendered after real sign-in.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.TASKS.SCOPED-DENY",
+        "expected": "Nonadmin backend request cannot read overview.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.TASKS.ATOMIC-ROLLBACK",
+        "expected": "Forced audit error rolls back task, event and notify rows.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-FULLSTACKAPP-0006",
+    "repository": "IAmSoThirsty/thirsty-lang-fullstack-app",
+    "owner": "Thirsty",
+    "title": "Responsive labeled browser controls",
+    "contract": "Local CSS adapts to 375px viewport; semantic labeling and landmarks exercised in real Chromium.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "441b731f55bb9e9d43033f9cbb46df9aca088243",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.TASKS.CHROMIUM",
+        "expected": "Labeled task and file controls, main landmark, live status and narrow viewport are exercised.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-FULLSTACKAPP-0007",
+    "repository": "IAmSoThirsty/thirsty-lang-fullstack-app",
+    "owner": "Thirsty",
+    "title": "API docs, tests and local deployment",
+    "contract": "Local CLI seeds and starts an application and exposes typed, documented endpoints and HAP capability declarations.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "441b731f55bb9e9d43033f9cbb46df9aca088243",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.TASKS.CLI-CONFIG",
+        "expected": "Installed seed and registration run; existing database is not overwritten.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.TASKS.CHROMIUM",
+        "expected": "Installed launcher serves full interactive app.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-FULLSTACKAPP-0008",
+    "repository": "IAmSoThirsty/thirsty-lang-fullstack-app",
+    "owner": "Thirsty",
+    "title": "SQLite backup and restore",
+    "contract": "Operator-only local copy preserves tasks and attachment data while stripping destination sessions.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "441b731f55bb9e9d43033f9cbb46df9aca088243",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.TASKS.BACKUP",
+        "expected": "Fresh restored database serves the original data and refuses copied session tokens.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-FULLSTACKAPP-0009",
+    "repository": "IAmSoThirsty/thirsty-lang-fullstack-app",
+    "owner": "Thirsty",
+    "title": "Cross-project UI/data/auth/queue integrations",
+    "contract": "Local equivalents are tested separately. No Web Framework, API Starter, Database ORM, Auth Provider, WebSocket Server or Queue Worker package integration is claimed.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "441b731f55bb9e9d43033f9cbb46df9aca088243",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.TASKS.PROJECT-BOUNDARY",
+        "expected": "Real named package wiring and cross-repo tests required.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "named-production-integration",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-FULLSTACKAPP-0010",
+    "repository": "IAmSoThirsty/thirsty-lang-fullstack-app",
+    "owner": "Thirsty",
+    "title": "Production JWT/OAuth2 and PostgreSQL",
+    "contract": "Local bcrypt and SQLite are not OAuth/JWT or PostgreSQL parity.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "441b731f55bb9e9d43033f9cbb46df9aca088243",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.TASKS.PROVIDER-GATE",
+        "expected": "Require approved provider/database integration, named conformance suite and isolated deployment.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "named-production-integration",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-FULLSTACKAPP-0011",
+    "repository": "IAmSoThirsty/thirsty-lang-fullstack-app",
+    "owner": "Thirsty",
+    "title": "WebSocket protocol and external email",
+    "contract": "SSE and a local durable notification spool are provided; no WebSocket transport or external email delivery is claimed.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "441b731f55bb9e9d43033f9cbb46df9aca088243",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.TASKS.TRANSPORT-GATE",
+        "expected": "Require approved real protocol and mail fixture integration before claims.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "named-production-integration",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-FULLSTACKAPP-0012",
+    "repository": "IAmSoThirsty/thirsty-lang-fullstack-app",
+    "owner": "Thirsty",
+    "title": "Container orchestration and full accessibility audit",
+    "contract": "Local Linux CLI deployment and narrow-screen/labeled Chromium checks are verified separately; no Docker/Kubernetes rollout or full WCAG certification was tested.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "441b731f55bb9e9d43033f9cbb46df9aca088243",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.TASKS.DEPLOY-A11Y-GATE",
+        "expected": "Named deployment and fuller accessibility audit remain open.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "named-production-integration",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  }
+]
